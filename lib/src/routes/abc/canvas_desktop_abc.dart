@@ -31,20 +31,21 @@ class _CanvasDesktopAbcState extends State<CanvasDesktopAbc>
   //--
   final CanvasDelegate canvasDelegate = CanvasDelegate();
   late final CanvasListener canvasListener = CanvasListener(
-    onBuildCanvasMenu: (delegate, manger, anchorPosition, menus) {
-      if (manger.isSelectedElement) {
-        menus.add(
-          "导出Svg...".text().menuStyleItem().ink(() {
-            exportSvg(manger);
-          }).popMenu(),
-        );
-        menus.add(
-          "导出Svg(加工)...".text().menuStyleItem().ink(() {
-            exportSvg(manger, byEngrave: true);
-          }).popMenu(),
-        );
-      }
-    },
+    onBuildCanvasMenu:
+        (delegate, manger, anchorPosition, menus, selectedElements) {
+          if (manger.isSelectedElement) {
+            menus.add(
+              "导出Svg...".text().menuStyleItem().ink(() {
+                exportSvg(manger);
+              }).popMenu(),
+            );
+            menus.add(
+              "导出Svg(加工)...".text().menuStyleItem().ink(() {
+                exportSvg(manger, byEngrave: true);
+              }).popMenu(),
+            );
+          }
+        },
   );
 
   //--
